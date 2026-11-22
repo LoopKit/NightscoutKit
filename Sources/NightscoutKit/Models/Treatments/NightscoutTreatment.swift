@@ -25,6 +25,7 @@ public enum TreatmentType: String {
     case sensorStart = "Sensor Start"
     case siteChange = "Site Change"
     case profileSwitch = "Profile Switch"
+    case exercise = "Exercise"
 
     public var classType: NightscoutTreatment.Type {
         switch self {
@@ -44,6 +45,8 @@ public enum TreatmentType: String {
             return NoteNightscoutTreatment.self
         case .profileSwitch:
             return ProfileSwitchNightscoutTreatment.self
+        case .exercise:
+            return ExerciseNightscoutTreatment.self
         default:
             return NightscoutTreatment.self
         }
