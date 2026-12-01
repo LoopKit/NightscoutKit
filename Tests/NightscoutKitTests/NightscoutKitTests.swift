@@ -121,7 +121,7 @@ final class NightscoutKitTests: XCTestCase {
             ProfileSet.ScheduledSwitch(id: "A", profile: "Weekend", weekday: 7, time: 25200, paused: true),
             ProfileSet.ScheduledSwitch(id: "B", profile: "Default", weekday: 2, time: 21600),
         ]
-        let profileSet = ProfileSet(startDate: Date(), units: "mg/dL", enteredBy: "Loop", defaultProfile: "Default", store: ["Default": profile, "Weekend": profile], settings: nil, syncIdentifier: "sync", scheduledSwitches: switches, scheduledSwitchesFingerprint: "1f4d16404c846d2f")
+        let profileSet = ProfileSet(startDate: Date(), units: "mg/dL", enteredBy: "Loop", defaultProfile: "Default", store: ["Default": profile, "Weekend": profile], settings: nil, syncIdentifier: "sync", scheduledSwitches: switches, scheduledSwitchesFingerprint: "1f4d16404c846d2f", profileFingerprints: ["Default": "0123456789abcdef", "Weekend": "fedcba9876543210"])
 
         var json = profileSet.dictionaryRepresentation
         let entries = try XCTUnwrap(json["scheduledSwitches"] as? [[String: Any]])
@@ -129,14 +129,17 @@ final class NightscoutKitTests: XCTestCase {
         XCTAssertNil(entries[1]["paused"])
         XCTAssertEqual(entries[1]["time"] as? Int, 21600)
         XCTAssertEqual(json["scheduledSwitchesFingerprint"] as? String, "1f4d16404c846d2f")
+        XCTAssertEqual(json["profileFingerprints"] as? [String: String], ["Default": "0123456789abcdef", "Weekend": "fedcba9876543210"])
         json["_id"] = "sync"
         let decoded = try XCTUnwrap(ProfileSet(rawValue: json))
         XCTAssertEqual(decoded.scheduledSwitches, switches)
         XCTAssertEqual(decoded.scheduledSwitchesFingerprint, "1f4d16404c846d2f")
+        XCTAssertEqual(decoded.profileFingerprints?["Weekend"], "fedcba9876543210")
 
         var withoutSwitches = makeProfileSet(isAPNSProduction: nil).dictionaryRepresentation
         XCTAssertNil(withoutSwitches["scheduledSwitches"])
         XCTAssertNil(withoutSwitches["scheduledSwitchesFingerprint"])
+        XCTAssertNil(withoutSwitches["profileFingerprints"])
         withoutSwitches["_id"] = "sync"
         XCTAssertNil(ProfileSet(rawValue: withoutSwitches)?.scheduledSwitches)
     }

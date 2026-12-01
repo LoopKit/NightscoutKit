@@ -148,8 +148,10 @@ public class ProfileSet {
     public let scheduledSwitches: [ScheduledSwitch]?
     /// The fingerprint of `scheduledSwitches` that a remote editor of the list sends back.
     public let scheduledSwitchesFingerprint: String?
+    /// The fingerprint of each store profile, by name, that a remote editor of the profile sends back.
+    public let profileFingerprints: [String: String]?
 
-    public init(startDate: Date, units: String, enteredBy: String, defaultProfile: String, store: ProfileStore, settings: LoopSettings?, syncIdentifier: String, isAPNSProduction: Bool? = nil, timeZone: String? = nil, profileEditLimits: ProfileEditLimits? = nil, remoteCommands: [String]? = nil, scheduledSwitches: [ScheduledSwitch]? = nil, scheduledSwitchesFingerprint: String? = nil) {
+    public init(startDate: Date, units: String, enteredBy: String, defaultProfile: String, store: ProfileStore, settings: LoopSettings?, syncIdentifier: String, isAPNSProduction: Bool? = nil, timeZone: String? = nil, profileEditLimits: ProfileEditLimits? = nil, remoteCommands: [String]? = nil, scheduledSwitches: [ScheduledSwitch]? = nil, scheduledSwitchesFingerprint: String? = nil, profileFingerprints: [String: String]? = nil) {
         self.startDate = startDate
         self.units = units
         self.enteredBy = enteredBy
@@ -163,6 +165,7 @@ public class ProfileSet {
         self.remoteCommands = remoteCommands
         self.scheduledSwitches = scheduledSwitches
         self.scheduledSwitchesFingerprint = scheduledSwitchesFingerprint
+        self.profileFingerprints = profileFingerprints
     }
     
     public var dictionaryRepresentation: [String: Any] {
@@ -209,6 +212,10 @@ public class ProfileSet {
             rval["scheduledSwitchesFingerprint"] = scheduledSwitchesFingerprint
         }
 
+        if let profileFingerprints = profileFingerprints {
+            rval["profileFingerprints"] = profileFingerprints
+        }
+
         return rval
     }
 
@@ -238,6 +245,7 @@ public class ProfileSet {
         self.remoteCommands = rawValue["remoteCommands"] as? [String]
         self.scheduledSwitches = (rawValue["scheduledSwitches"] as? [ScheduledSwitch.RawValue])?.compactMap { ScheduledSwitch(rawValue: $0) }
         self.scheduledSwitchesFingerprint = rawValue["scheduledSwitchesFingerprint"] as? String
+        self.profileFingerprints = rawValue["profileFingerprints"] as? [String: String]
     }
 }
 
