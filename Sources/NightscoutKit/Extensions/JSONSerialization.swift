@@ -19,8 +19,8 @@ extension JSONSerialization {
             return array.map(shortestNumbers)
         case let number as NSNumber where CFGetTypeID(number) != CFBooleanGetTypeID() && CFNumberIsFloatType(number):
             let double = number.doubleValue
-            guard double.isFinite else { return value }
-            return NSDecimalNumber(string: "\(double)", locale: Locale(identifier: "en_US_POSIX"))
+            guard double.isFinite, let decimal = Decimal(string: double.description) else { return value }
+            return decimal as NSDecimalNumber
         default:
             return value
         }
