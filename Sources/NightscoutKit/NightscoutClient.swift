@@ -527,7 +527,7 @@ public class NightscoutClient {
         
         do {
             if let json = json {
-                guard let sendData = try? JSONSerialization.data(withJSONObject: json, options: []) else {
+                guard let sendData = try? JSONSerialization.uploadData(withJSONObject: json) else {
                     completion(.failure(.invalidParameters))
                     return
                 }
@@ -610,7 +610,7 @@ public class NightscoutClient {
             request.setValue(apiSecret.sha1, forHTTPHeaderField: "api-secret")
         }
         
-        let sendData = try JSONSerialization.data(withJSONObject: json, options: [])
+        let sendData = try JSONSerialization.uploadData(withJSONObject: json)
         let (data, urlResponse) = try await URLSession.shared.upload(for: request, from: sendData)
 
         guard let httpResponse = urlResponse as? HTTPURLResponse else {
